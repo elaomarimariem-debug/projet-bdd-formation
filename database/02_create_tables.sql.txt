@@ -1,0 +1,55 @@
+-- =========================
+-- TABLE : Service
+-- =========================
+CREATE TABLE Service (
+    id_service INT AUTO_INCREMENT PRIMARY KEY,
+    nom_service VARCHAR(50) NOT NULL,
+    nombre_employes INT NOT NULL
+);
+
+-- =========================
+-- TABLE : Employe
+-- =========================
+CREATE TABLE Employe (
+    id_employe INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(50) NOT NULL,
+    prenom VARCHAR(50) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    id_service INT,
+    FOREIGN KEY (id_service) REFERENCES Service(id_service)
+);
+
+-- =========================
+-- TABLE : Formation
+-- =========================
+CREATE TABLE Formation (
+    id_formation INT AUTO_INCREMENT PRIMARY KEY,
+    nom_formation VARCHAR(100) NOT NULL,
+    type_formation ENUM('Interne','Externe') NOT NULL,
+    description TEXT
+);
+
+-- =========================
+-- TABLE : Session
+-- =========================
+CREATE TABLE SessionFor (
+    id_session INT AUTO_INCREMENT PRIMARY KEY,
+    id_formation INT NOT NULL,
+    date_debut DATE NOT NULL,
+    date_fin DATE NOT NULL,
+    lieu VARCHAR(100) NOT NULL,
+    cout DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (id_formation) REFERENCES Formation(id_formation)
+);
+
+-- =========================
+-- TABLE : Participation
+-- =========================
+CREATE TABLE Participation (
+    id_participation INT AUTO_INCREMENT PRIMARY KEY,
+    id_session INT NOT NULL,
+    id_employe INT NOT NULL,
+    FOREIGN KEY (id_session) REFERENCES SessionFor(id_session),
+    FOREIGN KEY (id_employe) REFERENCES Employe(id_employe),
+    UNIQUE (id_session, id_employe)
+);

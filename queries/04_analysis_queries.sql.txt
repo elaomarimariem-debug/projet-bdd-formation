@@ -1,0 +1,25 @@
+-- Taux de participation par service
+SELECT 
+    s.nom_service,
+    COUNT(DISTINCT p.id_employe) AS participants,
+    s.nombre_employes,
+    ROUND((COUNT(DISTINCT p.id_employe) / s.nombre_employes) * 100, 2) AS taux_participation
+FROM Service s
+LEFT JOIN Employe e ON s.id_service = e.id_service
+LEFT JOIN Participation p ON e.id_employe = p.id_employe
+GROUP BY s.id_service;
+
+-- Budget par service
+SELECT 
+    s.nom_service,
+    SUM(DISTINCT se.cout) AS budget_total
+FROM Service s
+JOIN Employe e ON s.id_service = e.id_service
+JOIN Participation p ON e.id_employe = p.id_employe
+JOIN SessionFor se ON p.id_session = se.id_session
+GROUP BY s.id_service;
+
+-- Budget global
+SELECT 
+    SUM(DISTINCT cout) AS budget_global
+FROM SessionFor;

@@ -1,0 +1,34 @@
+INSERT INTO Service (nom_service, nombre_employes) VALUES
+('Développement logiciel', 40),
+('Marketing & Communication', 20),
+('Ressources Humaines', 15),
+('Support client', 25),
+('Finance & Comptabilité', 20);
+
+INSERT INTO Employe (nom, prenom, email, id_service) VALUES
+('El Amrani', 'Sara', 'sara.elamrani@techsolutions.com', 1),
+('Benziane', 'Rayan', 'rayan.benziane@techsolutions.com', 1),
+('Rachid', 'Loujin', 'loujin.rachid@techsolutions.com', 2),
+('Haddad', 'Taha', 'taha.haddad@techsolutions.com', 2),
+('Fassi', 'Nadia', 'nadia.fassi@techsolutions.com', 3),
+('El Aomari', 'Youssef', 'youssef.elaomari@techsolutions.com', 4),
+('Chafik', 'Salma', 'salma.chafik@techsolutions.com', 5);
+
+INSERT INTO Formation (nom_formation, type_formation, description) VALUES
+('Programmation Python avancée', 'Interne', 'Approfondissement du langage Python…'),
+('Gestion de projet agile', 'Externe', 'Méthodes agiles Scrum et Kanban…'),
+('Marketing digital', 'Externe', 'Stratégies digitales : SEO…'),
+('Communication interne efficace', 'Interne', 'Amélioration de la communication…'),
+('Formation CRM client', 'Interne', 'Utilisation des outils CRM…'),
+('Gestion financière et budget', 'Externe', 'Principes de gestion financière…');
+
+INSERT INTO SessionFor (id_formation, date_debut, date_fin, lieu, cout) VALUES
+(1, '2025-01-15', '2025-04-17', 'Centre de formation interne TechSolutions', 1500),
+(2, '2025-02-10', '2025-05-12', 'Centre Agile Maroc', 2000),
+(3, '2025-03-05', '2025-06-06', 'Académie Marketing Digital', 1200),
+(4, '2025-03-20', '2025-06-21', 'Salle de réunion interne', 800),
+(5, '2025-04-01', '2025-07-02', 'Centre CRM & Relation Client', 1000),
+(6, '2025-04-15', '2025-06-17', 'Institut Gestion Financière', 1500);
+
+INSERT INTO Participation (id_session, id_employe) VALUES
+(1,1),(1,2),(2,1),(3,3),(3,4),(4,5),(5,6),(6,7);
